@@ -1,0 +1,19 @@
+{
+  "rationale": "Зафиксировано до чтения R08/R10: C+CSP+LDA лучший общий кандидат по исследованию R04/R12 и R06/R14. Три подтверждения использованы в сравнении управления; границы и окно из пилота.",
+  "sampling_hz": 160,
+  "channels": ["FC3", "FCz", "FC4", "C3", "Cz", "C4", "CP3", "CPz", "CP4"],
+  "filter": "C",
+  "band_hz": [8, 30],
+  "butterworth_order": 4,
+  "window_samples": 320,
+  "step_samples": 40,
+  "confirmation_count": 3,
+  "guard_samples": 120,
+  "features": "CSP n_components=4 reg=0.1 cov_est=epoch log=True",
+  "model": "StandardScaler + LDA lsqr shrinkage=auto",
+  "movement": {"training_runs": [4, 12], "test_run": 8, "classes": {"T0": "STOP", "T1": "LEFT", "T2": "RIGHT"}},
+  "grab": {"training_runs": [6, 14], "test_run": 10, "classes": {"T0": "STOP", "T1": "GRAB"}, "excluded_class": "T2"},
+  "context": "Независимые воспроизведения. В режиме захвата окно игры открыто от начала до конца воспроизведения. Оно не зависит от аннотаций. Захват требует покоя после открытия и нового подтверждения T1.",
+  "movement_rule": "Один шаг при каждом новом подтверждённом переходе в LEFT или RIGHT; удержание не повторяет шаг.",
+  "grab_rule": "Один захват при новом подтверждённом переходе T0 -> T1 после открытия окна; после открытия требуется подтверждённый T0."
+}

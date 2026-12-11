@@ -1,0 +1,16 @@
+/data/
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+._*
+Thumbs.db
+/results/
+/archive/
+/docs/
+/experiments/explore.py
+/experiments/control_research_report.py
